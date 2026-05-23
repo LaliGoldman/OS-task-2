@@ -22,6 +22,19 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
+void lcg_srand(uint);
+uint lcg_rand(void);
+uint lcg_rand_mod(uint);
+void setgid(int);
+int getgid(void);
+int israeli_create(int);
+int israeli_acquire(int);
+int israeli_release(int);
+int israeli_destroy(int);
+int race_init(int target);
+int race_inc_score(int team);
+int race_get_score(int team);
+int race_finished(void);
 
 // ulib.c
 int stat(const char*, struct stat*);

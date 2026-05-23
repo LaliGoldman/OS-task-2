@@ -110,6 +110,31 @@ void            procdump(void);
 // swtch.S
 void            swtch(struct context*, struct context*);
 
+// prng.c
+void            prnginit(void);
+void            lcg_srand(uint);
+uint            lcg_rand(void);
+uint            lcg_rand_mod(uint);
+uint64          sys_lcg_srand(void);
+uint64          sys_lcg_rand(void);
+
+// israeli.c
+void            israeliinit(void);
+uint64          sys_setgid(void);
+uint64          sys_getgid(void);
+uint64          sys_israeli_create(void);
+uint64          sys_israeli_acquire(void);
+uint64          sys_israeli_release(void);
+uint64          sys_israeli_destroy(void);
+
+// race.c
+void            raceinit(void);
+void            race_reset(void);
+uint64          sys_race_init(void);
+uint64          sys_race_inc_score(void);
+uint64          sys_race_get_score(void);
+uint64          sys_race_finished(void);
+
 // spinlock.c
 void            acquire(struct spinlock*);
 int             holding(struct spinlock*);

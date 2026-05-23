@@ -123,6 +123,7 @@ allocproc(void)
 
 found:
   p->pid = allocpid();
+  p->gid = 0;
   p->state = USED;
 
   // Allocate a trapframe page.
@@ -309,6 +310,7 @@ fork(void)
   np->cwd = idup(p->cwd);
 
   safestrcpy(np->name, p->name, sizeof(p->name));
+  np->gid = p->gid;
 
   pid = np->pid;
 

@@ -27,6 +27,9 @@ main()
     binit();         // buffer cache
     iinit();         // inode table
     fileinit();      // file table
+    prnginit();      // pseudo-random number generator
+    israeliinit();   // Israeli locks
+    raceinit();      // relay race team scores
     virtio_disk_init(); // emulated hard disk
     userinit();      // first user process
     __sync_synchronize();

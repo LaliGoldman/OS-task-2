@@ -145,3 +145,13 @@ memcpy(void *dst, const void *src, uint n)
 {
   return memmove(dst, src, n);
 }
+
+// lcg_srand and lcg_rand are syscall stubs in usys.S (from usys.pl).
+
+uint
+lcg_rand_mod(uint n)
+{
+  if(n == 0)
+    return 0;
+  return lcg_rand() % n;
+}
