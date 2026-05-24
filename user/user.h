@@ -29,7 +29,14 @@ int getgid(void);
 int israeli_create(int);
 int israeli_acquire(int);
 int israeli_release(int);
-int israeli_destroy(int);  
+int israeli_destroy(int);
+int increment_team_score(int);
+int get_team_score(int);
+int reset_team_scores(void);
+int wait_for_all_runners(int);
+int start_race(void);
+int wait_for_race_start(void);
+
 
 // ulib.c
 int stat(const char*, struct stat*);

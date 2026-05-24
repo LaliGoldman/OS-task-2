@@ -30,7 +30,8 @@ OBJS = \
   $K/plic.o \
   $K/virtio_disk.o \
   $K/rand.o \
-  $K/israeli_lock.o
+  $K/israeli_lock.o \
+  $K/race_handler.o
 
 # riscv64-unknown-elf- or riscv64-linux-gnu-
 # perhaps in /opt/riscv/bin
@@ -137,6 +138,7 @@ UPROGS=\
 	$U/_randtest\
 	$U/_ilock_basic\
 	$U/_ilock_full\
+	$U/_relay_race\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)

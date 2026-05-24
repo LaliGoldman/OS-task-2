@@ -151,3 +151,49 @@ sys_israeli_destroy(void)
   argint(0, &lock_id);
   return israeli_destroy(lock_id);
 }
+
+uint64
+sys_increment_team_score(void)
+{
+  int team_id;
+  argint(0, &team_id);
+  return increment_team_score(team_id);
+}
+
+uint64
+sys_get_team_score(void)
+{
+  int team_id;
+  argint(0, &team_id);
+  return get_team_score(team_id);
+}
+
+uint64
+sys_reset_team_scores(void)
+{
+  reset_team_scores();
+  return 0;
+}
+
+uint64
+sys_wait_for_all_runners(void)
+{
+  int total_runners;
+  argint(0, &total_runners);
+  wait_for_all_runners(total_runners);
+  return 0;
+}
+
+uint64
+sys_start_race(void)
+{
+  start_race();
+  return 0;
+}
+
+uint64
+sys_wait_for_race_start(void)
+{
+  wait_for_race_start();
+  return 0;
+}

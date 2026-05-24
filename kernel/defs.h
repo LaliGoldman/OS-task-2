@@ -200,7 +200,14 @@ int             israeli_acquire(int);
 int             israeli_release(int);
 int             israeli_destroy(int);
 
-
+// race_handler.c
+void            team_scores_init(void);
+int             increment_team_score(int);
+int             get_team_score(int);
+void            reset_team_scores(void);
+void            wait_for_all_runners(int);
+void            start_race(void);
+void            wait_for_race_start(void);
 
 // number of elements in fixed-size array
 #define NELEM(x) (sizeof(x)/sizeof((x)[0]))
