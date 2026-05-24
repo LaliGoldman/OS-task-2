@@ -123,6 +123,7 @@ allocproc(void)
 
 found:
   p->pid = allocpid();
+  p->gid = 0;
   p->state = USED;
 
   // Allocate a trapframe page.
@@ -680,4 +681,32 @@ procdump(void)
     printf("%d %s %s", p->pid, state, p->name);
     printf("\n");
   }
+}
+
+void
+setgid(int gid)
+{
+  struct proc *p = myproc();
+  p->gid = gid;
+}
+
+int
+getgid(void)
+{
+  struct proc *p = myproc();
+  return p->gid;
+}
+
+// Find a process by its PID
+// Returns pointer to proc struct if found, or 0 if not found
+struct proc*
+proc_find_by_pid(int pid)
+{
+  struct proc *p;
+  for(p = proc; p < &proc[NPROC]; p++) {
+    if(p->pid == pid) {
+      return p;
+    }
+  }
+  return 0;
 }

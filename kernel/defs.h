@@ -106,6 +106,9 @@ void            yield(void);
 int             either_copyout(int user_dst, uint64 dst, void *src, uint64 len);
 int             either_copyin(void *dst, int user_src, uint64 src, uint64 len);
 void            procdump(void);
+void            setgid(int);
+int             getgid(void);
+struct proc*    proc_find_by_pid(int);
 
 // swtch.S
 void            swtch(struct context*, struct context*);
@@ -189,6 +192,13 @@ void            virtio_disk_intr(void);
 void            random_init(void);
 void            lcg_srand(uint);
 uint            lcg_rand(void);
+
+// israeli_lock.c
+void            israeli_lock_init(void);
+int             israeli_create(int);
+int             israeli_acquire(int);
+int             israeli_release(int);
+int             israeli_destroy(int);
 
 
 

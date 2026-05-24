@@ -29,6 +29,7 @@ main()
     fileinit();      // file table
     virtio_disk_init(); // emulated hard disk
     random_init();   // initialize random funcations
+    israeli_lock_init();  // initialize Israeli locks
     userinit();      // first user process
     __sync_synchronize();
     started = 1;
